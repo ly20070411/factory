@@ -1,0 +1,40 @@
+# 统一换行；Unity 的 YAML 资源按文本处理
+* text=auto eol=lf
+
+*.cs       text diff=csharp
+*.shader   text
+*.cginc    text
+*.hlsl     text
+*.json     text
+*.md       text
+*.txt      text
+*.xml      text
+
+# Unity 场景/预制体/资源是 YAML 文本（未开启 Force Text 时可能为二进制）
+*.unity    text
+*.prefab   text
+*.mat      text
+*.anim     text
+*.controller text
+*.meta     text
+
+# 二进制资源
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.tga      binary
+*.psd      binary
+*.ttf      binary
+*.otf      binary
+*.dll      binary
+*.pdf      binary
+*.exr      binary
+*.wav      binary
+*.mp3      binary
+*.ogg      binary
+*.fbx      binary
+
+# 可选：配置 UnityYAMLMerge 后可启用
+# *.unity merge=unityyamlmerge
+# *.prefab merge=unityyamlmerge
+# *.asset merge=unityyamlmerge

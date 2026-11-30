@@ -1,0 +1,61 @@
+# ---------------------------------------------------------------
+# Unity 工程 .gitignore（2022.3 LTS 通用）
+# 只提交 Assets / Packages / ProjectSettings 与说明文档
+# ---------------------------------------------------------------
+
+# Unity 自动生成目录
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Ee]xportedObj/
+
+# Asset Store / 插件自动导入
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# IDE 自动生成
+.vs/
+.idea/
+.vscode/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.DotSettings.user
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 构建产物
+*.apk
+*.aab
+*.app
+*.unitypackage
+
+# 备份/冲突文件
+*.bak
+*.orig
+*.rej
+
+# 崩溃报告
+sysinfo.txt
+crashlytics-build.properties
