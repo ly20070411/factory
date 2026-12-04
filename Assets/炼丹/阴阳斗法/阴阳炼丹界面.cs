@@ -11,6 +11,9 @@ public class 阴阳炼丹界面 : MonoBehaviour
 {
     public 阴阳棋盘 棋盘;
 
+    [Tooltip("拖拽与落药的视觉表现，留空自动查找")]
+    public 丹炉特效 特效;
+
     public List<阴阳关卡数据> 关卡列表 = new List<阴阳关卡数据>();
     public List<阴阳药材卡> 药材卡列表 = new List<阴阳药材卡>();
 
@@ -43,6 +46,7 @@ public class 阴阳炼丹界面 : MonoBehaviour
     bool 已炼制;
 
     GameObject 幽灵;
+    public RectTransform 幽灵框; // 供特效做吸附缩放与拖尾排序
     readonly List<Image> 幽灵格 = new List<Image>();
     阴阳药材图案 当前药材;
     int 悬停格 = -1;
@@ -56,6 +60,8 @@ public class 阴阳炼丹界面 : MonoBehaviour
             棋盘.状态变化 += 刷新状态;
             棋盘.通关 += 处理通关;
         }
+
+        if (特效 == null) 特效 = FindObjectOfType<丹炉特效>();
 
         连接按钮(重置按钮, 重置关卡);
         连接按钮(撤销按钮, 撤销一步);
@@ -203,6 +209,7 @@ public class 阴阳炼丹界面 : MonoBehaviour
         成丹说明 = "丹图已成 · 点「炼丹」完成炼制";
         if (状态文字 != null) 状态文字.text = 成丹说明;
         if (炼丹按钮 != null) 炼丹按钮.interactable = !已炼制;
+        if (特效 != null) 特效.通关();
     }
 
     void 更新订单文本()
@@ -305,6 +312,7 @@ public class 阴阳炼丹界面 : MonoBehaviour
         移动幽灵(事件.position);
         悬停格 = 棋盘.悬停格(事件.position);
         预览();
+        if (特效 != null) 特效.拖拽开始(当前药材, 事件.position);
     }
 
     public void 拖拽中(PointerEventData 事件)
@@ -313,6 +321,7 @@ public class 阴阳炼丹界面 : MonoBehaviour
         悬停格 = 棋盘.悬停格(事件.position);
         移动幽灵(事件.position);
         预览();
+        if (特效 != null) 特效.拖拽移动(事件.position, 悬停格 >= 0);
     }
 
     public void 结束拖拽(PointerEventData 事件)
@@ -329,6 +338,7 @@ public class 阴阳炼丹界面 : MonoBehaviour
         {
             int[] 反转 = 棋盘.预测变化(当前药材);
             bool 成功 = 棋盘.落药(当前药材);
+            if (特效 != null) 特效.落药(反转, 成功, 当前药材);
 
             if (棋盘.已通关)
             {
@@ -351,6 +361,7 @@ public class 阴阳炼丹界面 : MonoBehaviour
 
         当前药材 = null;
         悬停格 = -1;
+        if (特效 != null) 特效.拖拽结束();
     }
 
     void 预览()
@@ -391,6 +402,7 @@ public class 阴阳炼丹界面 : MonoBehaviour
             框.anchorMax = new Vector2(0.5f, 0.5f);
             框.pivot = new Vector2(0.5f, 0.5f);
             框.sizeDelta = new Vector2(160f, 160f);
+            幽灵框 = 框;
 
             CanvasGroup 组 = 幽灵.AddComponent<CanvasGroup>();
             组.blocksRaycasts = false;

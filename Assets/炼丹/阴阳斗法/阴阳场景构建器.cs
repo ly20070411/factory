@@ -341,6 +341,12 @@ public static class 阴阳场景构建器
         界面.字体 = 常规字体;
         界面.返回场景路径 = 主场景路径;
 
+        // 拖拽 / 落药的视觉表现（纯程序化，不依赖美术资源）
+        丹炉特效 特效 = 画布物.AddComponent<丹炉特效>();
+        特效.棋盘 = 棋盘;
+        特效.界面 = 界面;
+        界面.特效 = 特效;
+
         // 顶部
         文字(根, "标题", "阴阳丹炉", 52, 金色, TextAnchor.MiddleLeft, 标题字体,
             new Vector2(0, 1), new Vector2(0, 1), new Vector2(48f, -20f), new Vector2(720f, 60f));
